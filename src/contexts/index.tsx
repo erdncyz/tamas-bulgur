@@ -58,6 +58,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     localStorage.setItem("language", language);
+    document.documentElement.lang = language;
   }, [language]);
 
   return (
@@ -81,4 +82,10 @@ export function useLanguage() {
     throw new Error("useLanguage must be used within LanguageProvider");
   }
   return context;
+}
+
+/** Aktif dile göre metin seçer: `tr("Ürünler", "Products")` */
+export function useText() {
+  const { language } = useLanguage();
+  return (tr: string, en: string) => (language === "tr" ? tr : en);
 }

@@ -1,85 +1,65 @@
-import { motion } from "motion/react";
-import { Leaf, Award, Recycle, ShieldCheck } from "lucide-react";
-import { useLanguage } from "../contexts";
-import { translations } from "../contexts/translations";
+import { useText } from "../contexts";
 
 export default function Features() {
-  const { language } = useLanguage();
-  const t = translations[language];
+  const tr = useText();
 
-  const featuresData = [
+  const features = [
     {
-      icon: <Leaf className="w-8 h-8" />,
-      title: language === "tr" ? "%100 Doğal" : "100% Natural",
-      description: language === "tr" 
-        ? "Hiçbir koruyucu veya beyazlatıcı madde içermez. Doğanın saflığı korunuz."
-        : "Contains no preservatives or bleaching agents. Pure nature's purity."
+      title: tr("%100 doğal", "100% natural"),
+      text: tr(
+        "Hiçbir koruyucu veya beyazlatıcı madde içermez. Doğanın saflığı korunur.",
+        "No preservatives or bleaching agents. Just wheat, as nature made it.",
+      ),
     },
     {
-      icon: <Award className="w-8 h-8" />,
-      title: language === "tr" ? "Geleneksel Metot" : "Traditional Method",
-      description: language === "tr"
-        ? "Atalarımızdan kalan eski usul taş değirmenlerle düşük sıcaklıkta öğütme."
-        : "Low-temperature grinding with traditional stone mills passed down from ancestors."
+      title: tr("Geleneksel metot", "Traditional method"),
+      text: tr(
+        "Atalarımızdan kalan eski usul taş değirmenlerle, düşük sıcaklıkta öğütürüz.",
+        "Ground at low temperature with the traditional stone mills of our ancestors.",
+      ),
     },
     {
-      icon: <Recycle className="w-8 h-8" />,
-      title: language === "tr" ? "Sürdürülebilir" : "Sustainable",
-      description: language === "tr"
-        ? "Yerel çiftçilerden temin edilen en kaliteli buğdaylar ile yerel kalkınma."
-        : "Local development with the finest wheat sourced from local farmers."
+      title: tr("Yerel çiftçiden", "From local farmers"),
+      text: tr(
+        "En kaliteli buğdayı yerel çiftçilerden alır, yerel kalkınmaya destek oluruz.",
+        "We buy the finest wheat from local farmers and support the local economy.",
+      ),
     },
     {
-      icon: <ShieldCheck className="w-8 h-8" />,
-      title: language === "tr" ? "Yüksek Besin Değeri" : "High Nutritional Value",
-      description: language === "tr"
-        ? "Taş değirmen sayesinde buğdayın ruşeymi ve kepeği korunur, besleyici kalır."
-        : "Stone mill preserves wheat's germ and bran, keeping it nutritious."
-    }
+      title: tr("Besin değeri yüksek", "High nutritional value"),
+      text: tr(
+        "Taş değirmen sayesinde buğdayın ruşeymi ve kepeği korunur, besleyici kalır.",
+        "Stone milling preserves the germ and bran of the wheat, keeping it nutritious.",
+      ),
+    },
+  ];
+
+  const facts = [
+    [tr("Hammadde", "Raw material"), tr("Sert durum buğdayı", "Hard durum wheat")],
+    [tr("Üretim", "Production"), tr("Türk Gıda Kodeksi'ne uygun", "Turkish Food Codex compliant")],
+    [tr("İşletme kayıt no", "Business registration no."), "TR-44-K-000098"],
   ];
 
   return (
-    <section className="py-7 sm:py-11 lg:py-14 transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 section-shell rounded-[1.7rem] sm:rounded-[2.6rem] p-5 sm:p-7 lg:p-10">
-        <div className="text-center mb-8 sm:mb-16">
-          <motion.span
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            className="accent-tag mb-4"
-          >
-            {language === "tr" ? "Taahhüdümüz" : "Our Promise"}
-          </motion.span>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            className="text-[2rem] sm:text-4xl md:text-[4.1rem] font-serif font-bold text-[color:var(--text-primary)] mb-3 sm:mb-6"
-          >
-            {t.features.title}
-          </motion.h2>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3 lg:gap-4 pb-1 sm:pb-2">
-          {featuresData.map((feature, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="surface-card luxury-border flex flex-col items-center text-center px-5 py-7 sm:px-8 sm:py-10 rounded-3xl border border-brand-brown/5 dark:border-white/10 hover:border-brand-green/40 dark:hover:border-brand-green/45 transition-all group hover:-translate-y-1.5"
-            >
-              <div className="mb-4 sm:mb-6 text-brand-green dark:text-brand-green group-hover:scale-110 transition-transform duration-300 rounded-2xl bg-brand-green/10 p-4">
-                {feature.icon}
-              </div>
-              <h3 className="text-[1.1rem] sm:text-xl font-serif font-bold text-[color:var(--text-primary)] mb-2 sm:mb-3 uppercase tracking-tight">
-                {feature.title}
-              </h3>
-              <p className="text-sm leading-relaxed">
-                {feature.description}
-              </p>
-            </motion.div>
+    <section className="sack-edge bg-[#0d6a43] py-18 text-white lg:py-30">
+      <div className="shell">
+        <h2 className="display display-lg">{tr("Neden Tamaş?", "Why Tamaş?")}</h2>
+        <div className="mt-10 grid gap-x-16 lg:mt-14 lg:grid-cols-2">
+          {features.map((feature) => (
+            <div key={feature.title} className="border-t border-white/30 py-6 lg:py-8">
+              <h3 className="display text-[1.6rem] lg:text-[2rem]">{feature.title}</h3>
+              <p className="mt-2 max-w-[32rem] text-lg leading-relaxed">{feature.text}</p>
+            </div>
           ))}
         </div>
+        <dl className="mt-4 grid gap-5 rounded-[1.75rem] bg-white p-6 text-bark sm:grid-cols-3 lg:mt-8 lg:p-9">
+          {facts.map(([label, value]) => (
+            <div key={label}>
+              <dt className="text-[#655a50]">{label}</dt>
+              <dd className="mt-0.5 text-lg font-semibold lg:text-xl">{value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

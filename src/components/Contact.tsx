@@ -1,158 +1,104 @@
-import { motion } from "motion/react";
-import { Phone, Mail, MapPin, Instagram } from "lucide-react";
+import { Instagram, Mail, MapPin, Phone } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
-import { useLanguage } from "../contexts";
-import { translations } from "../contexts/translations";
+import { useText } from "../contexts";
+import { email, instagramUrl, mapsEmbedUrl, mapsUrl, phones, websiteUrl } from "../data/site";
 
 export default function Contact() {
-  const { language } = useLanguage();
-  const t = translations[language];
-  const mapsUrl = "https://www.google.com/maps/search/?api=1&query=%C3%96zsan+Sanayi+Sitesi+36.+Blok+No:+22+Ye%C5%9Filyurt+Malatya";
-  const websiteUrl = "https://tamaşbulgur.com";
+  const tr = useText();
 
   return (
-    <section id="contact" className="py-7 sm:py-11 lg:py-14 transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 section-shell rounded-[1.7rem] sm:rounded-[2.6rem] p-5 sm:p-7 lg:p-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12">
-          {/* Info Section */}
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
-            <span className="text-brand-green dark:text-brand-green font-semibold tracking-[0.16em] sm:tracking-[0.2em] uppercase text-xs sm:text-sm mb-3 sm:mb-4 block text-center lg:text-left">
-              {t.contact.title}
-            </span>
-            <h2 className="text-[2rem] sm:text-4xl md:text-[4rem] font-serif font-bold text-[color:var(--text-primary)] mb-5 sm:mb-10 leading-[0.95] text-center lg:text-left text-balance">
-              {language === "tr" 
-                ? "Her Türlü Sorunuz ve Siparişiniz İçin Yanınızdayız"
-                : "We Are Here for All Your Questions and Orders"
-              }
-            </h2>
+    <section id="contact" className="sack-edge bg-bark pt-16 pb-14 text-white lg:pt-28 lg:pb-24">
+      <div className="shell">
+        <h2 className="display display-lg max-w-[18ch]">
+          {tr("Sorunuz ve siparişiniz için arayın", "Call us with questions or orders")}
+        </h2>
 
-            <div className="space-y-0">
+        <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+          <div>
+            <ul className="border-t border-white/20">
+              {phones.map((phone) => (
+                <li key={phone.href} className="border-b border-white/20">
+                  <a
+                    href={phone.href}
+                    className="group flex items-center justify-between gap-4 py-4.5 transition-colors hover:text-wheat active:text-wheat lg:py-6"
+                  >
+                    <span>
+                      <span className="block text-white/75">{tr(phone.tr, phone.en)}</span>
+                      <span className="display text-[1.6rem] lg:text-[2.5rem]">{phone.label}</span>
+                    </span>
+                    <span className="inline-flex size-13 shrink-0 items-center justify-center rounded-full bg-wheat text-bark">
+                      <Phone size={22} />
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
+              <a
+                href={`mailto:${email}`}
+                className="flex min-h-14 items-center gap-3 rounded-2xl bg-white/10 px-5 font-medium transition-colors hover:bg-white/18"
+              >
+                <Mail size={20} className="shrink-0 text-wheat" />
+                {email}
+              </a>
+              <a
+                href={instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-14 items-center gap-3 rounded-2xl bg-white/10 px-5 font-medium transition-colors hover:bg-white/18"
+              >
+                <Instagram size={20} className="shrink-0 text-wheat" />
+                @tamasbulgur
+              </a>
+            </div>
+
+            <div className="mt-10 hidden items-center gap-5 lg:flex">
+              <span className="rounded-2xl bg-white p-2.5">
+                <QRCodeSVG
+                  value={websiteUrl}
+                  size={112}
+                  level="M"
+                  bgColor="#ffffff"
+                  fgColor="#2b2119"
+                  title={tr("Tamaş Bulgur web sitesi QR kodu", "Tamaş Bulgur website QR code")}
+                />
+              </span>
+              <p className="max-w-[17rem] text-white/80">
+                {tr(
+                  "Siteyi telefonunuzda açmak için kameranızla okutun.",
+                  "Scan with your camera to open this site on your phone.",
+                )}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-col overflow-hidden rounded-[1.75rem] bg-white/10">
+            <iframe
+              src={mapsEmbedUrl}
+              title={tr("Tamaş Bulgur konumu, Google Haritalar", "Tamaş Bulgur location, Google Maps")}
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+              className="h-72 w-full border-0 lg:h-auto lg:flex-1"
+            />
+            <div className="p-5 lg:p-7">
+              <address className="text-lg leading-snug not-italic">
+                {tr("Özsan Sanayi Sitesi 36. Blok No: 22", "Özsan Industrial Estate, Block 36 No: 22")}
+                <br />
+                Yeşilyurt / Malatya
+              </address>
               <a
                 href={mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-start gap-4 sm:gap-6 group pb-5 sm:pb-7 border-b border-brand-brown/10 dark:border-white/10"
+                className="btn mt-4 w-full bg-white text-bark hover:bg-wheat-soft"
               >
-                <div className="surface-card luxury-border p-3 sm:p-4 rounded-2xl shadow-sm text-brand-green dark:text-brand-green group-hover:bg-brand-green dark:group-hover:bg-brand-green group-hover:text-white dark:group-hover:text-white transition-colors border border-brand-brown/10 dark:border-white/10">
-                  <MapPin size={24} />
-                </div>
-                <div>
-                  <h4 className="font-serif font-bold text-xl text-[color:var(--text-primary)] mb-1 uppercase tracking-wider">
-                    {language === "tr" ? "Adresimiz" : "Address"}
-                  </h4>
-                  <p className="group-hover:text-brand-green dark:group-hover:text-gray-200 transition-colors">
-                    {language === "tr"
-                      ? "Özsan sanayi sitesi 36. Blok No: 22, Yeşilyurt/Malatya"
-                      : "Özsan Industrial Site Block 36 No: 22, Yeşilyurt/Malatya"
-                    }
-                  </p>
-                </div>
+                <MapPin size={19} />
+                {tr("Yol tarifi al", "Get directions")}
               </a>
-
-              <div className="flex items-start gap-4 sm:gap-6 group pt-5 sm:pt-7 pb-5 sm:pb-7 border-b border-brand-brown/10 dark:border-white/10">
-                <div className="surface-card luxury-border p-3 sm:p-4 rounded-2xl shadow-sm text-brand-green dark:text-brand-green group-hover:bg-brand-green dark:group-hover:bg-brand-green group-hover:text-white dark:group-hover:text-white transition-colors border border-brand-brown/10 dark:border-white/10">
-                  <Phone size={24} />
-                </div>
-                <div>
-                  <h4 className="font-serif font-bold text-xl text-[color:var(--text-primary)] mb-1 uppercase tracking-wider">
-                    {language === "tr" ? "Telefon" : "Phone"}
-                  </h4>
-                  <div className="space-y-1">
-                    <a href="tel:+904222383922" className="block hover:text-brand-green dark:hover:text-gray-200 transition-colors">(0422) 238 39 22</a>
-                    <a href="tel:+905335706592" className="block hover:text-brand-green dark:hover:text-gray-200 transition-colors">0533 570 65 92</a>
-                    <a href="tel:+905374182762" className="block hover:text-brand-green dark:hover:text-gray-200 transition-colors">0537 418 27 62</a>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4 sm:gap-6 group pt-5 sm:pt-7 pb-5 sm:pb-7 border-b border-brand-brown/10 dark:border-white/10">
-                <div className="surface-card luxury-border p-3 sm:p-4 rounded-2xl shadow-sm text-brand-green dark:text-brand-green group-hover:bg-brand-green dark:group-hover:bg-brand-green group-hover:text-white dark:group-hover:text-white transition-colors border border-brand-brown/10 dark:border-white/10">
-                  <Mail size={24} />
-                </div>
-                <div>
-                  <h4 className="font-serif font-bold text-xl text-[color:var(--text-primary)] mb-1 uppercase tracking-wider">
-                    {language === "tr" ? "E-Posta" : "Email"}
-                  </h4>
-                  <a href="mailto:tamasbulgur@gmail.com" className="hover:text-brand-green dark:hover:text-gray-200 transition-colors">
-                    tamasbulgur@gmail.com
-                  </a>
-                </div>
-              </div>
             </div>
-
-            <div className="mt-5 sm:mt-7">
-              <a
-                href="https://www.instagram.com/tamasbulgur/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-6 group"
-              >
-                <div className="surface-card luxury-border p-3 sm:p-4 rounded-2xl shadow-sm text-brand-green dark:text-brand-green group-hover:bg-brand-green dark:group-hover:bg-brand-green group-hover:text-white dark:group-hover:text-white transition-colors border border-brand-brown/10 dark:border-white/10">
-                  <Instagram size={22} />
-                </div>
-                <div>
-                  <p className="font-serif font-bold text-lg text-[color:var(--text-primary)] uppercase tracking-wide leading-none mb-1">
-                    {language === "tr" ? "Instagram" : "Instagram"}
-                  </p>
-                  <p className="text-sm group-hover:text-brand-green dark:group-hover:text-gray-200 transition-colors">
-                    @tamasbulgur
-                  </p>
-                </div>
-              </a>
-
-              <div className="mt-5 sm:mt-7 surface-card luxury-border p-4 sm:p-5 rounded-2xl border border-brand-brown/10 dark:border-white/10">
-                <p className="font-serif font-bold text-lg text-[color:var(--text-primary)] uppercase tracking-wide mb-1">
-                  {language === "tr" ? "Web Sitemiz İçin QR Kod" : "QR Code for Our Website"}
-                </p>
-                <p className="text-sm text-[color:var(--text-secondary)] mb-4">
-                  {language === "tr"
-                    ? "Kameranızla okutun, tamaşbulgur.com açılsın."
-                    : "Scan with your camera to open tamaşbulgur.com."
-                  }
-                </p>
-                <a
-                  href={websiteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center rounded-2xl p-3 bg-white dark:bg-white shadow-sm ring-1 ring-black/5"
-                  aria-label={language === "tr" ? "Tamaş Bulgur web sitesi QR kodu" : "Tamaş Bulgur website QR code"}
-                >
-                  <QRCodeSVG
-                    value={websiteUrl}
-                    size={168}
-                    level="H"
-                    includeMargin={true}
-                    bgColor="#ffffff"
-                    fgColor="#111111"
-                  />
-                </a>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Map/Form Section */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="surface-card luxury-border p-2 rounded-3xl overflow-hidden h-[330px] sm:h-[470px] lg:h-full self-stretch transition-colors duration-300"
-          >
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1578.4716766442654!2d38.257608!3d38.337189!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4076378e9f50e82f%3A0xe54e334a9e59d4!2s%C3%96zsan%20Sanayi%20Sitesi!5e0!3m2!1str!2str!4v1716138601192!5m2!1str!2str"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen={true}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Google Maps"
-              className="rounded-3xl w-full h-full"
-            ></iframe>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

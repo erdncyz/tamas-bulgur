@@ -38,17 +38,26 @@ npm run lint
 ```
 src/
 ├── components/
-│   ├── AboutUs.tsx      # Hakkımızda bölümü
-│   ├── Contact.tsx      # İletişim formu
-│   ├── Features.tsx     # Ürün özellikleri
-│   ├── Footer.tsx       # Sayfa altı
-│   ├── Hero.tsx         # Ana banner
-│   ├── Navbar.tsx       # Navigasyon çubuğu
-│   └── Products.tsx     # Ürünler bölümü
-├── App.tsx              # Ana uygulama komponenti
-├── index.css            # Global stiller
-└── main.tsx             # Entry point
+│   ├── Navbar.tsx        # Üst menü ve tam ekran mobil menü
+│   ├── Hero.tsx          # Giriş ekranı
+│   ├── Products.tsx      # Ürün kartları
+│   ├── ProductSheet.tsx  # Ürün detayı (mobilde alttan açılan panel)
+│   ├── DishFinder.tsx    # "Bugün ne pişiyor?" yemeğe göre ürün
+│   ├── AboutUs.tsx       # Hakkımızda ve tarladan bulgura galerisi
+│   ├── Features.tsx      # Neden Tamaş?
+│   ├── Contact.tsx       # Telefonlar, harita, QR kod
+│   ├── MobileBar.tsx     # Mobilde sabit arama çubuğu
+│   └── Footer.tsx
+├── data/
+│   ├── products.ts       # Ürün metinleri, paketler, besin değerleri
+│   └── site.ts           # Telefonlar, WhatsApp, e-posta, harita
+├── contexts/index.tsx    # Tema ve dil
+├── App.tsx
+├── index.css             # Renkler, tipografi
+└── main.tsx
 ```
+
+WhatsApp butonlarını açmak için `src/data/site.ts` içindeki `whatsappNumber` alanına numarayı yazın.
 
 ## Netlify Dağıtımı
 
@@ -82,3 +91,7 @@ Build dosyaları `dist` klasöründe oluşturulur.
 ## Lisans
 
 © 2024 Tamaş Bulgur Fabrikası. Tüm hakları saklıdır.
+
+## Görseller
+
+Sitede kullanılan görseller `public/img` klasöründedir. Her görsel birkaç genişlikte, AVIF ve WebP olarak hazırlanmıştır (ör. `cuval-orta-440.avif`); ziyaretçinin ekranına uygun olan iner. Yeni görsel eklerken aynı adlandırmayı kullanın ve adını, oranını ve genişliklerini `src/components/Picture.tsx` içindeki listeye yazın. `public` klasöründeki diğer büyük fotoğraflar orijinallerdir, sayfada kullanılmaz.
